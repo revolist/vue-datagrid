@@ -82,6 +82,7 @@ export const RevoGrid = /*@__PURE__*/ Vue.extend({
     clearSorting: createCommonMethod('clearSorting') as Components.RevoGrid['clearSorting'],
     getColumns: createCommonMethod('getColumns') as Components.RevoGrid['getColumns'],
     clearFocus: createCommonMethod('clearFocus') as Components.RevoGrid['clearFocus'],
+    isGridReady: createCommonMethod('isGridReady') as Components.RevoGrid['isGridReady'],
     getPlugins: createCommonMethod('getPlugins') as Components.RevoGrid['getPlugins'],
     getFocused: createCommonMethod('getFocused') as Components.RevoGrid['getFocused'],
     getContentSize: createCommonMethod('getContentSize') as Components.RevoGrid['getContentSize'],
