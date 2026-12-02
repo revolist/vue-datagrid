@@ -30,7 +30,7 @@ export default class VueEditorAdapter implements EditorBase {
     private VueEditorConstructor: VueConstructor,
     public column: ColumnDataSchemaModel,
     private save: (value: any, preventFocus?: boolean) => void,
-    private close: (focusNext?: boolean) => void
+    private close: (focusNext?: boolean) => void,
   ) {}
 
   // optional, called after editor rendered
@@ -63,7 +63,7 @@ export default class VueEditorAdapter implements EditorBase {
       this.VueEditorConstructor,
       el,
       editorData,
-      addition
+      addition,
     ) as Vue | undefined;
     if (!template) {
       return;

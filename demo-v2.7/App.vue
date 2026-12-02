@@ -1,17 +1,17 @@
 <template>
   <Grid
-      :additionalData="{
-        // pass vue instance to grid component to use it in cells templates, provide/inject/$store/$router etc
-        // @ts-ignore
-        vue: this
-      }"
-      :row-definitions="rowDefinitions"
-      :stretch="false"
-      :row-headers="rowHeaders"
-      :source="source"
-      :columns="headers"
-      :editors="gridEditors"
-    />
+    :additionalData="{
+      // pass vue instance to grid component to use it in cells templates, provide/inject/$store/$router etc
+      // @ts-ignore
+      vue: this,
+    }"
+    :row-definitions="rowDefinitions"
+    :stretch="false"
+    :row-headers="rowHeaders"
+    :source="source"
+    :columns="headers"
+    :editors="gridEditors"
+  />
 </template>
 
 <script lang="ts">
@@ -81,7 +81,7 @@ function generateFakeDataObject(rowsNumber: number, colsNumber: number) {
          * This is how you can override default cell template with your own Vue component @file Cell.vue
          */
 
-    // @ts-ignore
+        // @ts-ignore
         columns[col].cellTemplate = VGridVueTemplate(Cell, {
           customPropSample: 1,
         });
@@ -106,7 +106,7 @@ export default Vue.extend({
     const editor = VGridVueEditor(NewEditor);
     return {
       ...generateFakeDataObject(40, 2),
-      rowDefinitions: [{ type: "rgRow", index: 0, size: 145 }],
+      rowDefinitions: [{ type: 'rgRow', index: 0, size: 145 }],
       gridEditors: { button: editor },
       rowHeaders: {
         size: 100,
@@ -144,5 +144,4 @@ revo-grid {
   width: 10px;
   height: 10px;
 }
-
 </style>
