@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
 import dts from 'vite-plugin-dts';
-import { createVuePlugin as vuePlugin } from 'vite-plugin-vue2'
+import { createVuePlugin as vuePlugin } from 'vite-plugin-vue2';
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -41,8 +41,8 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      'vue': 'vue/dist/vue.esm.js',
+      vue: 'vue/dist/vue.esm.js',
       '@revolist/vue-datagrid': resolve(__dirname, './lib'),
-    }
-  }
+    },
+  },
 });

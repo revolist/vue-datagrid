@@ -1,21 +1,21 @@
 <template>
   <div>
     <button @click="selectAll(true)">Select All</button>
-  <RevoGrid
-    class="list"
-    theme="compact"
-    resize="false"
-    readonly="true"
-    hide-attribution
-    :source="rows"
-    :columns="columns"
-    @beforesourceset="beforeSourceChange"
-  />
-</div>
+    <RevoGrid
+      class="list"
+      theme="compact"
+      resize="false"
+      readonly="true"
+      hide-attribution
+      :source="rows"
+      :columns="columns"
+      @beforesourceset="beforeSourceChange"
+    />
+  </div>
 </template>
 
 <script>
-import RevoGrid from "@revolist/vue-datagrid";
+import RevoGrid from '@revolist/vue-datagrid';
 
 // mock data
 function generateFakeDataRows(rowsNumber) {
@@ -28,13 +28,13 @@ function generateFakeDataRows(rowsNumber) {
         id: row,
       };
     }
-    result[row]["myRow"] = `I am row ${row}`;
+    result[row]['myRow'] = `I am row ${row}`;
   }
   return result;
 }
 
 export default {
-  name: "App",
+  name: 'App',
   components: {
     RevoGrid,
   },
@@ -72,27 +72,29 @@ export default {
     columns() {
       // if select all status changed redraw columns
       const columnTemplate = (h) => {
-        let inputVNode = h("input", {
-          type: "checkbox",
-          ref: (el) => { this.selectAllElement = el },
+        let inputVNode = h('input', {
+          type: 'checkbox',
+          ref: (el) => {
+            this.selectAllElement = el;
+          },
           onChange: (e) => {
             this.selectAll(e.target.checked);
           },
         });
-        return [inputVNode, "Select all"];
+        return [inputVNode, 'Select all'];
       };
 
       const cellTemplate = (h, { model, prop }) => {
-        let inputVNode = h("input", {
-          type: "checkbox",
+        let inputVNode = h('input', {
+          type: 'checkbox',
           checked: model.selected || undefined,
           onChange: (e) => this.selectSingle(model, e.target.checked),
         });
-        return h("label", undefined, inputVNode, model[prop]);
+        return h('label', undefined, inputVNode, model[prop]);
       };
       return [
         {
-          prop: "myRow",
+          prop: 'myRow',
           columnTemplate,
           cellTemplate,
           size: 400,
@@ -102,11 +104,13 @@ export default {
   },
   methods: {
     beforeSourceChange(e) {
-      console.log("beforeSourceChange", e.detail);
+      console.log('beforeSourceChange', e.detail);
     },
     // select all checkbox click
     selectAll(ckecked = false) {
-      this.rows.forEach((r) => this.updateSelectedRow(r, ckecked, this.selected));
+      this.rows.forEach((r) =>
+        this.updateSelectedRow(r, ckecked, this.selected),
+      );
       this.selected = new Set(this.selected);
       this.rows = [...this.rows];
     },
@@ -156,7 +160,7 @@ revogr-focus,
 .edit-input-wrapper {
   width: 100% !important;
 }
-input[type="checkbox"] {
+input[type='checkbox'] {
   margin-right: 10px;
 }
 </style>
