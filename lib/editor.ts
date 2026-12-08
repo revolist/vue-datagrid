@@ -11,9 +11,8 @@ export const Editor = (vueConstructor: VueConstructor): EditorCtr => {
   return function (
     column: ColumnDataSchemaModel,
     save: (value: any, preventFocus?: boolean) => void,
-    close: (focusNext?: boolean) => void
+    close: (focusNext?: boolean) => void,
   ) {
     return new VueEditorAdapter(vueConstructor, column, save, close);
   };
 };
-
