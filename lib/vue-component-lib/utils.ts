@@ -1,8 +1,8 @@
-import Vue, { VNode, CreateElement } from 'vue';
+import Vue, { VNode, CreateElement } from "vue";
 
 export const createCommonRender = (
   tagName: string,
-  eventNames: string[] = [],
+  eventNames: string[] = []
 ) =>
   function (this: Vue, createElement: CreateElement): VNode {
     const vueElement = this;
@@ -14,7 +14,7 @@ export const createCommonRender = (
         },
       };
     }, vueElement.$listeners);
-    const domProps = vueElement.$props
+     const domProps = vueElement.$props
       ? Object.keys(vueElement.$props).reduce((attrs: any, prop: string) => {
           // dashed-case
           attrs[toDashCase(prop)] = vueElement.$props[prop];
@@ -26,12 +26,12 @@ export const createCommonRender = (
     return createElement(
       tagName,
       {
-        ref: 'wc',
+        ref: "wc",
         domProps,
         on: allListeners,
-        attrs: { 'data-testid': tagName },
+        attrs: { "data-testid": tagName },
       },
-      [vueElement.$slots.default],
+      [vueElement.$slots.default]
     );
   };
 
@@ -45,7 +45,7 @@ export const toLowerCase = (str: string) => str.toLowerCase();
 export const toDashCase = (str: string) =>
   toLowerCase(
     str
-      .replace(/([A-Z0-9])/g, (g) => ' ' + g[0])
+      .replace(/([A-Z0-9])/g, (g) => " " + g[0])
       .trim()
-      .replace(/ /g, '-'),
+      .replace(/ /g, "-")
   );
